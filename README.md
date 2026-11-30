@@ -3,7 +3,7 @@
 Image hosting for the Odin email signatures, plus the signature builder.
 
 - **Signature builder:** https://nathanmhc.github.io/odinsignature/
-- **Images (fastest, via the jsDelivr CDN):** https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@v1/assets/
+- **Images (fastest, via the jsDelivr CDN):** https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@b2f8f6adf02dce7cb1267ab26810cd9a7c9b62bc/assets/
 - **Images (GitHub Pages):** https://nathanmhc.github.io/odinsignature/assets/
 
 ## Folders
@@ -18,9 +18,9 @@ Every animated logo opens and ends on the finished logo, so email apps that don'
 
 ## Why jsDelivr
 
-The builder links images through jsDelivr by default. It's a free global CDN that serves public GitHub repositories from servers close to each reader. Because the links are pinned to the `v1` release tag, they never change, so the CDN and email providers can cache them for a long time. That keeps load delay to a minimum.
+The builder links images through jsDelivr by default. It's a free global CDN that serves public GitHub repositories from servers close to each reader. Because the links are pinned to a fixed commit (`b2f8f6adf02dce7cb1267ab26810cd9a7c9b62bc`), they never change, so the CDN and email providers can cache them for a long time. That keeps load delay to a minimum.
 
-**If you change an image:** commit it, create a new tag (for example `v2`), and update the CDN address in the builder (`HOSTS.cdn` in `index.html`). Existing signatures keep using `v1`, so they don't break.
+**If you change an image:** commit it under a new file name or as a new commit, then update the commit ID in the builder's CDN address (`HOSTS.cdn` in `index.html`). Existing signatures keep loading the old commit's images, so they don't break.
 
 ## Using it
 

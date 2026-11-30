@@ -160,7 +160,7 @@ code{font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px;overf
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const HOSTS={cdn:'https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@v1/assets/',pages:'https://nathanmhc.github.io/odinsignature/assets/'};
+const HOSTS={cdn:'https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@b2f8f6adf02dce7cb1267ab26810cd9a7c9b62bc/assets/',pages:'https://nathanmhc.github.io/odinsignature/assets/'};
 const F=['anim','theme','play','name','title','mobile','phone','dial','address','map','web','insta','fb','li','tiktok','host','base'];
 try{const saved=JSON.parse(localStorage.getItem('odinSigV1')||'{}');F.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]})}catch(e){}
 if(!$('base').value)$('base').value=HOSTS[$('host').value]||HOSTS.cdn;
