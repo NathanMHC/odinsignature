@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odin Signature Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, practical staff tool in Odin's own voice
+   IDEA: a sauna-room workbench: fill the card, take the finished signature
+   PICTURE: the live signature itself, set in an inbox-style panel
+   COLOUR and TYPE: Odin Grey, Cream and Blue; Poppins for the page, Arial inside the signature
+   LAYOUT: form left, live preview right; stacks below 900px */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1e9,#232322);--panel:light-dark(#ffffff,#2d2d2c);--ink:light-dark(#333332,#f3f1e9);--muted:light-dark(#5f5e5a,#bdbcb6);--line:light-dark(#dcd9ce,#454543);--blue:#b0d1e3;--grey:#333332}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 8px;font-weight:600;text-wrap:balance}
+h2{font-size:20px;margin:0 0 14px;font-weight:600}
+.lede{color:var(--muted);max-width:62ch;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+label{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}
+.hint{font-weight:400;color:var(--muted)}
+input,select{width:100%;font:16px Poppins,Arial,sans-serif;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:500;font-size:15px;min-height:32px;display:flex;align-items:center}
+.inbox{background:#fff;border-radius:14px;border:1px solid var(--line);padding:22px;color:#333332;overflow-x:auto}
+.inbox .meta{font:14px Arial,sans-serif;color:#5f5e5a;margin:0 0 6px}
+.inbox .body{font:14px/1.5 Arial,sans-serif;margin:0 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+button{font:600 15px Poppins,Arial,sans-serif;border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+button.primary{background:var(--grey);color:#f3f1e9;border-color:var(--grey)}
+:root[data-theme=dark] button.primary{background:var(--blue);color:#333332;border-color:var(--blue)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.primary{background:var(--blue);color:#333332;border-color:var(--blue)}}
+.status{font-size:14px;color:var(--muted)}
+.count{font-size:13px;color:var(--muted);margin-top:10px}
+.count b{font-weight:600}
+.warn{color:#b3261e}
+ol.steps{margin:0;padding-left:22px}
+ol.steps li{margin:0 0 10px}
+code{font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+#manual{display:none;margin-top:16px}
+#manual.on{display:block}
+#manual .inbox{border-style:dashed}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+</style>
+</head>
+<body>
+<div class="band">
+  <h1>Odin email signature builder</h1>
+  <p class="lede">Type your details, check the preview, then copy the signature into Gmail. The logo animates where the email app allows it and shows the finished logo everywhere else.</p>
+
+  <div class="grid">
+    <form class="card" id="f" autocomplete="off">
+      <h2>Your details</h2>
+      <label for="name">Full name</label>
+      <input id="name" value="Nathan Donohue">
+      <label for="title">Job title</label>
+      <input id="title" value="Marketing Specialist">
+      <label for="mobile">Mobile <span class="hint">(optional, shows under the main number)</span></label>
+      <input id="mobile" inputmode="tel" placeholder="0400 000 000">
+
+      <details>
+        <summary>Company details</summary>
+        <label for="phone">Main phone (shown)</label>
+        <input id="phone" value="1300 ICE BATH">
+        <label for="dial">Main phone (dialled)</label>
+        <input id="dial" value="13004232284">
+        <label for="address">Address</label>
+        <input id="address" value="117 York St, Sth Melbourne">
+        <label for="map">Address map search <span class="hint">(where the address link opens)</span></label>
+        <input id="map" value="117 York St, South Melbourne VIC 3205">
+        <label for="web">Website</label>
+        <input id="web" value="thisisodin.com">
+        <label for="tiktok">TikTok handle <span class="hint">(leave blank to hide the icon)</span></label>
+        <input id="tiktok" value="" placeholder="e.g. odinicebaths">
+        <label for="insta">Instagram handle</label>
+        <input id="insta" value="odin_icebaths">
+        <label for="fb">Facebook page</label>
+        <input id="fb" value="odin.icebaths">
+        <label for="li">LinkedIn page address <span class="hint">(leave blank to hide the icon)</span></label>
+        <input id="li" value="" placeholder="https://www.linkedin.com/company/…">
+      </details>
+
+      <details>
+        <summary>Image hosting and logo</summary>
+        <label for="mode">Where the images are hosted</label>
+        <select id="mode">
+          <option value="folder">One web folder (e.g. the Odin website)</option>
+          <option value="links">Individual links (e.g. Dropbox)</option>
+        </select>
+        <div id="folderBox">
+          <label for="base">Image folder web address</label>
+          <input id="base" value="https://nathanmhc.github.io/odinsignature/assets/">
+          <p class="note">The images are hosted in this site's <code>assets</code> folder. Only change this if you move them.</p>
+        </div>
+        <div id="linksBox" hidden>
+          <p class="note">In Dropbox, use <b>Share → Copy link</b> for each file and paste it below. Links ending <code>dl=0</code> are switched to <code>raw=1</code> automatically so the image itself loads. Only the logo you pick below needs a link, plus the icons you use.</p>
+          <div id="linkFields"></div>
+        </div>
+        <label for="gif">Logo animation</label>
+        <select id="gif">
+          <option value="odin-logo-3plays.gif">Plays 3 times, then rests on the logo (recommended)</option>
+          <option value="odin-logo-loop.gif">Loops forever</option>
+          <option value="odin-logo-static.png">Static logo, no animation</option>
+        </select>
+      </details>
+    </form>
+
+    <div>
+      <div class="inbox" aria-label="Signature preview">
+        <p class="meta">Preview in an email</p>
+        <p class="body">Hi Sam,<br>Thanks for your time today, I'll send the quote through shortly.</p>
+        <div id="preview"></div>
+      </div>
+      <div class="actions">
+        <button type="button" class="primary" id="copy">Copy signature for Gmail</button>
+        <button type="button" id="copyHtml">Copy HTML code</button>
+        <span class="status" id="status" role="status"></span>
+      </div>
+      <p class="count" id="count"></p>
+      <div id="manual">
+        <p class="note">Your browser blocked automatic copying. Select everything in the dashed box below (click inside it, then Ctrl+A or Cmd+A) and copy it. The images only show here once they're uploaded.</p>
+        <div class="inbox"><div id="manualSig" contenteditable="true" spellcheck="false"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="band">
+  <div class="card">
+    <h2>Add it to Gmail</h2>
+    <ol class="steps">
+            <li>Fill in your details and click <b>Copy signature for Gmail</b>.</li>
+      <li>In Gmail, open <b>Settings → See all settings → General → Signature</b>, click <b>Create new</b>, name it "Odin", and paste into the box.</li>
+      <li>Optional, for the fastest-loading logo in Gmail: click the logo in the signature box, delete it, then use the image button to upload <code>odin-logo-3plays.gif</code> from your computer. Gmail then serves it from Google's own servers.</li>
+      <li>Under <b>Signature defaults</b>, pick "Odin" for new emails and replies, then click <b>Save changes</b> at the bottom of the page.</li>
+      <li>Send yourself a test email and check the logo animates.</li>
+    </ol>
+    <p class="note">Outlook for Windows doesn't play animations, so it shows the finished logo instead. The animation is built to start and end on it.</p>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IMGS=[["odin-logo-3plays.gif","Logo, plays 3 times"],["odin-logo-loop.gif","Logo, loops forever"],["odin-logo-static.png","Logo, still"],["icon-phone.png","Phone icon"],["icon-mobile.png","Mobile icon"],["icon-pin.png","Address icon"],["social-web.png","Website icon"],["social-tiktok.png","TikTok icon"],["social-instagram.png","Instagram icon"],["social-facebook.png","Facebook icon"],["social-linkedin.png","LinkedIn icon"]];
+$('linkFields').innerHTML=IMGS.map(([f,l],i)=>`<label for="u${i}">${l} <span class="hint">(${f})</span></label><input id="u${i}" data-file="${f}" class="link" placeholder="https://www.dropbox.com/scl/fi/…">`).join('');
+const F=['name','title','mobile','phone','dial','address','map','web','tiktok','insta','fb','li','base','gif','mode',...IMGS.map((_,i)=>'u'+i)];
+try{const saved=JSON.parse(localStorage.getItem('odinSigGH')||'{}');if(saved.tiktok==='odinicebaths')saved.tiktok='';F.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]})}catch(e){}
+
+function vals(){const o={};F.forEach(k=>o[k]=$(k).value.trim());return o}
+function fixLink(u){if(!u)return'';try{const x=new URL(u);if(/dropbox\.com$/.test(x.hostname)){x.searchParams.delete('dl');x.searchParams.set('raw','1')}return x.toString()}catch(e){return u}}
+function resolver(v,local){if(local)return f=>'assets/'+f;
+  if(v.mode==='links'){const m={};document.querySelectorAll('.link').forEach(el=>m[el.dataset.file]=fixLink(el.value.trim()));return f=>m[f]||''}
+  const b=v.base.endsWith('/')?v.base:v.base+'/';return f=>b+f}
+const logoFile=v=>v.gif.endsWith('.png')?'odin-logo-static.png':v.gif;
+function needed(v){const n=[logoFile(v)];if(v.phone)n.push('icon-phone.png');if(v.mobile)n.push('icon-mobile.png');if(v.address)n.push('icon-pin.png');
+  if(v.web)n.push('social-web.png');if(v.tiktok)n.push('social-tiktok.png');if(v.insta)n.push('social-instagram.png');if(v.fb)n.push('social-facebook.png');if(v.li)n.push('social-linkedin.png');return n}
+function missing(v){if(v.mode!=='links')return[];const r=resolver(v,false);return needed(v).filter(f=>!r(f))}
+const A='font-family:Arial,Helvetica,sans-serif;';
+function line(src,icon,text,href){
+  return `<tr><td style="padding:8px 0 0 0;${A}font-size:13px;line-height:16px;color:#f3f1e9;white-space:nowrap;"><img src="${esc(src(icon))}" width="16" height="16" alt="" style="vertical-align:middle;border:0;margin-right:9px;"><a href="${esc(href)}" style="color:#f3f1e9;text-decoration:none;">${esc(text)}</a></td></tr>`;
+}
+function social(src,icon,href,label){
+  return `<td width="22" style="padding:0;width:22px;"><a href="${esc(href)}" style="text-decoration:none;"><img src="${esc(src(icon))}" width="22" height="22" alt="${esc(label)}" style="display:block;border:0;width:22px;height:22px;"></a></td>`;
+}
+function build(v,src){
+  const site='https://'+v.web.replace(/^https?:\/\//,'').replace(/\/$/,'');
+  let rows='';
+  if(v.phone)rows+=line(src,'icon-phone.png',v.phone,'tel:'+v.dial.replace(/[^\d+]/g,''));
+  if(v.mobile)rows+=line(src,'icon-mobile.png',v.mobile,'tel:'+v.mobile.replace(/[^\d+]/g,''));
+  if(v.address)rows+=line(src,'icon-pin.png',v.address,'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v.map||v.address));
+  const s=[];
+  if(v.web)s.push(['social-web.png',site,'Website']);
+  if(v.tiktok)s.push(['social-tiktok.png','https://www.tiktok.com/@'+v.tiktok.replace(/^@/,''),'TikTok']);
+  if(v.insta)s.push(['social-instagram.png','https://www.instagram.com/'+v.insta.replace(/^@/,''),'Instagram']);
+  if(v.fb)s.push(['social-facebook.png','https://www.facebook.com/'+v.fb.replace(/^@/,''),'Facebook']);
+  if(v.li)s.push(['social-linkedin.png',/^https?:\/\//.test(v.li)?v.li:'https://'+v.li,'LinkedIn']);
+  const gap=s.length>1?Math.floor(100/(s.length-1))+'%':'100%';
+  const icons=s.map((x,i)=>(i?`<td width="${gap}" style="font-size:0;line-height:0;">&nbsp;</td>`:'')+social(src,x[0],x[1],x[2])).join('');
+  return `<table cellpadding="0" cellspacing="0" border="0" bgcolor="#333332" style="border-collapse:separate;background-color:#333332;border-radius:12px;${A}"><tr>`+
+  `<td valign="middle" style="padding:22px 22px 22px 24px;"><a href="${esc(site)}"><img src="${esc(src(logoFile(v)))}" width="140" height="185" alt="Odin" style="display:block;border:0;width:140px;height:185px;background-color:#333332;color:#f3f1e9;${A}font-size:18px;"></a></td>`+
+  `<td width="1" style="border-left:1px solid #565553;font-size:0;line-height:0;">&nbsp;</td>`+
+  `<td valign="middle" style="padding:22px 28px 22px 24px;">`+
+  `<table cellpadding="0" cellspacing="0" border="0" style="min-width:200px;">`+
+  `<tr><td style="${A}font-size:24px;line-height:30px;font-weight:bold;color:#f3f1e9;white-space:nowrap;">${esc(v.name)}</td></tr>`+
+  `<tr><td style="${A}font-size:13px;line-height:18px;color:#bdbcb6;padding-top:2px;">${esc(v.title)}</td></tr>`+
+  `<tr><td style="padding-top:10px;"><table cellpadding="0" cellspacing="0" border="0">${rows}</table></td></tr>`+
+  (icons?`<tr><td style="padding-top:16px;"><table cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;border-top:1px solid #565553;"><tr><td colspan="${s.length*2-1}" style="height:14px;font-size:0;line-height:0;">&nbsp;</td></tr><tr>${icons}</tr></table></td></tr>`:'')+
+  `</table></td></tr></table>`;
+}
+function render(){
+  const v=vals();
+  try{localStorage.setItem('odinSigGH',JSON.stringify(v))}catch(e){}
+  $('folderBox').hidden=v.mode==='links';$('linksBox').hidden=v.mode!=='links';
+  $('preview').innerHTML=build(v,resolver(v,true));
+  const n=build(v,resolver(v,false)).length;const miss=missing(v);
+  $('count').innerHTML=`Signature size: <b>${n.toLocaleString()}</b> of Gmail's 10,000 characters`+(n>10000?' <span class="warn">(too long)</span>':'')+(miss.length?'<br><span class="warn">Still needs a link for: '+miss.map(esc).join(', ')+'</span>':'');
+}
+function hosted(){const v=vals();return build(v,resolver(v,false))}
+function say(t){$('status').textContent=t}
+async function copyRich(){
+  if(missing(vals()).length){say('Add the missing image links first.');return}
+  const html=hosted();
+  try{
+    await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([vals().name],{type:'text/plain'})})]);
+    say('Copied. Paste it into Gmail\'s signature box.');return;
+  }catch(e){}
+  const box=$('manualSig');box.innerHTML=html;$('manual').classList.add('on');
+  try{
+    const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r);
+    if(document.execCommand('copy')){say('Copied. Paste it into Gmail\'s signature box.');return}
+  }catch(e){}
+  say('Copy it by hand from the box below.');
+}
+async function copyCode(){
+  try{await navigator.clipboard.writeText(hosted());say('HTML code copied.')}
+  catch(e){const box=$('manualSig');box.textContent=hosted();$('manual').classList.add('on');say('Copy the code by hand from the box below.')}
+}
+$('f').addEventListener('input',render);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('copy').addEventListener('click',copyRich);
+$('copyHtml').addEventListener('click',copyCode);
+render();
+}
+</script>
+</body>
+</html>
