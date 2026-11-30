@@ -1,24 +1,32 @@
 # Odin email signatures
 
-Hosting for the Odin email signature images, plus the signature builder.
+Image hosting for the Odin email signatures, plus the signature builder.
 
 - **Signature builder:** https://nathanmhc.github.io/odinsignature/
-- **Images:** https://nathanmhc.github.io/odinsignature/assets/
+- **Images (fastest, via the jsDelivr CDN):** https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@v1/assets/
+- **Images (GitHub Pages):** https://nathanmhc.github.io/odinsignature/assets/
 
 ## Folders
 
 | Folder | Contents |
 |---|---|
-| `assets/` | Images used by the builder (design 16, dark slither): animated logo (`odin-logo-3plays.gif`, plays 3 times then rests on the logo), loop-forever and still versions, contact icons and social icons. |
-| `assets/shortlist/` | Logos for all six shortlist versions (slither, frost, branding iron × dark and white), each as a 3-play GIF, a loop-forever GIF and a still PNG, plus grey icons for the white versions. |
+| `assets/logo/` | The six shortlist logos: `slither`, `frost` and `brand` (branding iron), each in `dark` and `light` (white). Each comes as `-3plays.gif` (plays 3 times, then rests on the logo), `-loop.gif` (loops forever) and `-static.png` (still). |
+| `assets/icons/dark/` | Odin Blue icons for dark signatures: phone, mobile, pin, web, instagram, facebook, linkedin, tiktok. |
+| `assets/icons/light/` | Odin Grey versions of the same icons for white signatures. |
 
 Every animated logo opens and ends on the finished logo, so email apps that don't play GIFs (such as Outlook for Windows) show the finished logo.
+
+## Why jsDelivr
+
+The builder links images through jsDelivr by default. It's a free global CDN that serves public GitHub repositories from servers close to each reader. Because the links are pinned to the `v1` release tag, they never change, so the CDN and email providers can cache them for a long time. That keeps load delay to a minimum.
+
+**If you change an image:** commit it, create a new tag (for example `v2`), and update the CDN address in the builder (`HOSTS.cdn` in `index.html`). Existing signatures keep using `v1`, so they don't break.
 
 ## Using it
 
 1. Open the builder link above.
-2. Type your name, job title and (optionally) mobile.
+2. Pick the animation, colour and playback, then type your name, job title and (optionally) mobile.
 3. Click **Copy signature for Gmail**.
 4. In Gmail: Settings → See all settings → General → Signature → Create new, paste, set it as the default for new emails and replies, then Save changes.
 
-Don't rename or move files in `assets/`: signatures already in use link to them by name.
+Don't rename or move files under `assets/`: signatures in use link to them by name.
