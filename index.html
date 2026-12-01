@@ -54,30 +54,23 @@ code{font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px;overf
 <body>
 <div class="band">
   <h1>Odin email signature builder</h1>
-  <p class="lede">Pick dark or white, type your details, check the preview, then copy the signature into Gmail. The logo animates where the email app allows it and shows the finished logo everywhere else.</p>
+  <p class="lede">Type your name and job title, check the preview, then copy the signature into Gmail. The logo animates where the email app allows it and shows the finished logo everywhere else.</p>
 
   <div class="grid">
     <form class="card" id="f" autocomplete="off">
-      <h2>Look</h2>
       <input type="hidden" id="anim" value="slither">
       <input type="hidden" id="theme" value="dark">
-      <label for="play">Playback</label>
-      <select id="play">
-        <option value="3plays">Plays 3 times, then rests on the logo (recommended)</option>
-        <option value="loop">Loops forever</option>
-        <option value="static">Still logo, no animation</option>
-      </select>
-
-      <h2 style="margin-top:22px">Your details</h2>
+      <h2>Your details</h2>
       <label for="name">Full name</label>
       <input id="name" value="Nathan Donohue">
       <label for="title">Job title</label>
       <input id="title" value="Marketing Specialist">
-      <label for="mobile">Mobile <span class="hint">(optional, shows under the main number)</span></label>
+      <label for="mobile">Mobile <span class="hint">(optional, only if you have a work mobile; shows under the main number)</span></label>
       <input id="mobile" inputmode="tel" placeholder="0400 000 000">
+      <p class="note">Most staff only need to change their name and job title. Everything below is already set up.</p>
 
       <details>
-        <summary>Company details</summary>
+        <summary>Company details and social links</summary>
         <label for="phone">Main phone (shown)</label>
         <input id="phone" value="1300 423 228">
         <label for="dial">Main phone (dialled)</label>
@@ -99,6 +92,16 @@ code{font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px;overf
       </details>
 
       <details>
+        <summary>Logo playback</summary>
+        <label for="play">How the logo plays</label>
+        <select id="play">
+          <option value="3plays">Plays 3 times, then rests on the logo (recommended)</option>
+          <option value="loop">Loops forever</option>
+          <option value="static">Still logo, no animation</option>
+        </select>
+      </details>
+
+      <details>
         <summary>Image hosting</summary>
         <label for="host">Where the images load from</label>
         <select id="host">
@@ -108,7 +111,7 @@ code{font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px;overf
         </select>
         <label for="base">Image folder web address</label>
         <input id="base" value="">
-        <p class="note">Filled in automatically from the choice above. The logo and icons are picked from this folder to match the animation, colour and playback you choose.</p>
+        <p class="note">Filled in automatically from the choice above. The logo and icons are picked from this folder to match the playback you choose.</p>
       </details>
     </form>
 
@@ -136,7 +139,7 @@ code{font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px;overf
   <div class="card">
     <h2>Add it to Gmail</h2>
     <ol class="steps">
-      <li>Pick dark or white, fill in your details and click <b>Copy signature for Gmail</b>.</li>
+      <li>Fill in your name and job title (and mobile, if you have one), then click <b>Copy signature for Gmail</b>.</li>
       <li>In Gmail, open <b>Settings → See all settings → General → Signature</b>, click <b>Create new</b>, name it "Odin", and paste into the box.</li>
       <li>Under <b>Signature defaults</b>, pick "Odin" for new emails and replies, then click <b>Save changes</b> at the bottom of the page.</li>
       <li>Send yourself a test email and check the logo animates.</li>
