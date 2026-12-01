@@ -54,24 +54,17 @@ code{font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px;overf
 <body>
 <div class="band">
   <h1>Odin email signature builder</h1>
-  <p class="lede">Pick a look, type your details, check the preview, then copy the signature into Gmail. The logo animates where the email app allows it and shows the finished logo everywhere else.</p>
+  <p class="lede">Pick dark or white, type your details, check the preview, then copy the signature into Gmail. The logo animates where the email app allows it and shows the finished logo everywhere else.</p>
 
   <div class="grid">
     <form class="card" id="f" autocomplete="off">
       <h2>Look</h2>
-      <div class="pair">
-        <div><label for="anim">Logo animation</label>
-          <select id="anim">
-            <option value="slither">Slither</option>
-            <option value="frost">Frost</option>
-            <option value="brand">Branding iron</option>
-          </select></div>
-        <div><label for="theme">Colour</label>
-          <select id="theme">
-            <option value="dark">Dark</option>
-            <option value="light">White</option>
-          </select></div>
-      </div>
+      <input type="hidden" id="anim" value="slither">
+      <label for="theme">Colour</label>
+      <select id="theme">
+        <option value="dark">Dark</option>
+        <option value="light">White</option>
+      </select>
       <label for="play">Playback</label>
       <select id="play">
         <option value="3plays">Plays 3 times, then rests on the logo (recommended)</option>
@@ -147,7 +140,7 @@ code{font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px;overf
   <div class="card">
     <h2>Add it to Gmail</h2>
     <ol class="steps">
-      <li>Pick the look, fill in your details and click <b>Copy signature for Gmail</b>.</li>
+      <li>Pick dark or white, fill in your details and click <b>Copy signature for Gmail</b>.</li>
       <li>In Gmail, open <b>Settings → See all settings → General → Signature</b>, click <b>Create new</b>, name it "Odin", and paste into the box.</li>
       <li>Under <b>Signature defaults</b>, pick "Odin" for new emails and replies, then click <b>Save changes</b> at the bottom of the page.</li>
       <li>Send yourself a test email and check the logo animates.</li>
@@ -160,9 +153,9 @@ code{font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px;overf
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const HOSTS={cdn:'https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@b2f8f6adf02dce7cb1267ab26810cd9a7c9b62bc/assets/',pages:'https://nathanmhc.github.io/odinsignature/assets/'};
+const HOSTS={cdn:'https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@6dedbdc68cd990cf1f1197f71816e75232240e39/assets/',pages:'https://nathanmhc.github.io/odinsignature/assets/'};
 const F=['anim','theme','play','name','title','mobile','phone','dial','address','map','web','insta','fb','li','tiktok','host','base'];
-try{const saved=JSON.parse(localStorage.getItem('odinSigV1')||'{}');F.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]})}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem('odinSigFinal')||'{}');F.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]})}catch(e){}
 if(!$('base').value)$('base').value=HOSTS[$('host').value]||HOSTS.cdn;
 
 const THEMES={
@@ -189,24 +182,23 @@ function build(v,base){
   if(v.insta)s.push(['instagram','https://www.instagram.com/'+v.insta.replace(/^@/,''),'Instagram']);
   if(v.fb)s.push(['facebook','https://www.facebook.com/'+v.fb.replace(/^@/,''),'Facebook']);
   if(v.li)s.push(['linkedin',/^https?:\/\//.test(v.li)?v.li:'https://'+v.li,'LinkedIn']);
-  const lineW=Math.max(...[v.phone,v.mobile,v.address].filter(Boolean).map(textW),0)+25;
-  const gap=s.length>1?Math.max(10,Math.floor((lineW-s.length*22)/(s.length-1))):0;
+  const gap=14;
   const icons=s.map((x,i)=>`<td width="22" style="padding:0 0 0 ${i?gap:0}px;width:22px;"><a href="${esc(x[1])}" style="text-decoration:none;"><img src="${esc(src(iconPath(v,x[0])))}" width="22" height="22" alt="${esc(x[2])}" style="display:block;border:0;width:22px;height:22px;"></a></td>`).join('');
   return `<table cellpadding="0" cellspacing="0" border="0" bgcolor="${t.bg}" style="border-collapse:separate;background-color:${t.bg};border-radius:12px;${t.border}${A}"><tr>`+
-  `<td valign="middle" style="padding:20px 18px 20px 22px;"><a href="${esc(site)}"><img src="${esc(src(logoPath(v)))}" width="164" height="205" alt="Odin" style="display:block;border:0;width:164px;height:205px;background-color:${t.bg};color:${t.ink};${A}font-size:18px;"></a></td>`+
+  `<td valign="middle" style="padding:20px 18px 20px 22px;"><a href="${esc(site)}"><img src="${esc(src(logoPath(v)))}" width="164" height="204" alt="Odin" style="display:block;border:0;width:164px;height:204px;background-color:${t.bg};color:${t.ink};${A}font-size:18px;"></a></td>`+
   `<td width="1" style="border-left:1px solid ${t.rule};font-size:0;line-height:0;">&nbsp;</td>`+
   `<td valign="middle" style="padding:20px 28px 20px 24px;"><table cellpadding="0" cellspacing="0" border="0">`+
   `<tr><td style="${A}font-size:24px;line-height:30px;font-weight:bold;color:${t.ink};white-space:nowrap;">${esc(v.name)}</td></tr>`+
   `<tr><td style="${A}font-size:13px;line-height:18px;color:${t.sub};padding-top:2px;">${esc(v.title)}</td></tr>`+
   `<tr><td style="padding-top:10px;"><table cellpadding="0" cellspacing="0" border="0">`+
   `<tr><td><table cellpadding="0" cellspacing="0" border="0">${rows}</table></td></tr>`+
-  (icons?`<tr><td style="padding-top:16px;"><table cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid ${t.rule};"><tr><td colspan="${s.length}" style="height:14px;font-size:0;line-height:0;">&nbsp;</td></tr><tr>${icons}</tr></table></td></tr>`:'')+
+  (icons?`<tr><td style="padding-top:16px;"><table cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;border-top:1px solid ${t.rule};"><tr><td style="height:14px;font-size:0;line-height:0;">&nbsp;</td></tr><tr><td align="left"><table cellpadding="0" cellspacing="0" border="0" align="left"><tr>${icons}</tr></table></td></tr></table></td></tr>`:'')+
   `</table></td></tr></table></td></tr></table>`;
 }
 const hostedBase=v=>{const b=v.base||HOSTS.cdn;return b.endsWith('/')?b:b+'/'};
 function render(){
   const v=vals();
-  try{localStorage.setItem('odinSigV1',JSON.stringify(v))}catch(e){}
+  try{localStorage.setItem('odinSigFinal',JSON.stringify(v))}catch(e){}
   $('preview').innerHTML=build(v,'assets/');
   const n=build(v,hostedBase(v)).length;
   $('count').innerHTML=`Signature size: <b>${n.toLocaleString()}</b> of Gmail's 10,000 characters`+(n>10000?' <span class="warn">(too long)</span>':'');
