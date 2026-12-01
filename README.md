@@ -3,7 +3,7 @@
 The official Odin email signature: the dark **Slither** design, where two dragons slither into the Odin logo. This repository hosts the signature builder and every image the signature uses.
 
 - **Signature builder:** https://nathanmhc.github.io/odinsignature/
-- **Images (what signatures link to):** https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@44658eb94ebdd3851b8512ccfd8daba58e302bab/assets/
+- **Images (what signatures link to):** https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@0324ee0ec5b826af712f1b1706dd92a380f5ed3e/assets/
 
 ## For staff: set up your signature (2 minutes)
 
@@ -24,17 +24,18 @@ Everything else (main number, address, website, social links, logo playback) is 
 |---|---|
 | File | `assets/logo/slither-dark-3plays.gif` |
 | Pixel size | 328 × 408 px (double resolution), displayed at 164 × 204 px so it stays sharp on phones, tablets and retina screens |
-| File size | 93 KB |
-| Length | 6 seconds a play, at 8.3 frames a second |
+| File size | 99,990 bytes (just under 100 KB) |
+| Length | 6 seconds a play, at 16.7 frames a second |
 | Plays | 3 times (about 18 seconds), then stops on the finished logo |
-| Sequence | Logo fades out (0–0.3 s), dragons slither into shape behind a crisp icy-steel band (about 0.4–3.4 s), finished logo holds (about 3.4–6 s) |
+| Sequence | Emblem clears, dragons slither into shape behind a crisp icy-steel band with a glow at their heads (about 0.3–3.4 s), finished logo holds (about 3.4–6 s) |
 | First and last frame | The finished logo, so apps that don't animate (Outlook for Windows) show it |
-| Colours | 16, including three icy-steel tones; background exactly Odin Grey #333332 |
-| Other versions | `slither-dark-loop.gif` loops forever; `slither-dark-static.png` (18 KB, 328 × 408) is a still logo |
+| Colours | 22, hand-built: Odin Grey #333332, cream #f3f1e9, 14 evenly spaced edge shades for crisp anti-aliasing, 3 icy-steel tones, 3 glow tones |
+| Compression | Custom lossy GIF encoder: mid-animation pixels may use a near-identical shade; first and final frames are exact |
+| Other versions | `slither-dark-loop.gif` loops forever; `slither-dark-static.png` (25 KB, 328 × 408, pixel-exact) is a still logo |
 
 **Icons:** `assets/icons/dark/`, 44 × 44 px PNGs shown at 16 px (contact) and 22 px (social), Odin Blue #b0d1e3 on a built-in #333332 background. About 0.3–0.5 KB each.
 
-**Signature:** a table layout with inline styles in Arial. It's about 441 × 244 px with typical details, about 4,800 characters (Gmail's limit is 10,000), and about 96 KB to download in total.
+**Signature:** a table layout with inline styles in Arial. It's about 441 × 244 px with typical details, about 4,800 characters (Gmail's limit is 10,000), and about 103 KB to download in total.
 
 | Element | Colour |
 |---|---|
