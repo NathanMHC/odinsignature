@@ -1,34 +1,80 @@
-# Odin email signatures
+# Odin email signature
 
-The chosen design is **slither**, dark version only, in dark or white. The builder only offers slither; the frost and branding-iron logos stay in `assets/logo/` for reference.
-
-Image hosting for the Odin email signatures, plus the signature builder.
+The official Odin email signature: the dark **Slither** design, where two dragons slither into the Odin logo. This repository hosts the signature builder and every image the signature uses.
 
 - **Signature builder:** https://nathanmhc.github.io/odinsignature/
-- **Images (fastest, via the jsDelivr CDN):** https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@6dedbdc68cd990cf1f1197f71816e75232240e39/assets/
-- **Images (GitHub Pages):** https://nathanmhc.github.io/odinsignature/assets/
+- **Images (what signatures link to):** https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@444e04138f6f1d53fcbde48d26b27f2d1bad5226/assets/
 
-## Folders
-
-| Folder | Contents |
-|---|---|
-| `assets/logo/` | The six shortlist logos: `slither`, `frost` and `brand` (branding iron), each in `dark` and `light` (white). Each comes as `-3plays.gif` (plays 3 times, then rests on the logo), `-loop.gif` (loops forever) and `-static.png` (still). |
-| `assets/icons/dark/` | Odin Blue icons for dark signatures: phone, mobile, pin, web, instagram, facebook, linkedin, tiktok. |
-| `assets/icons/light/` | Odin Grey versions of the same icons for white signatures. |
-
-Every animated logo opens and ends on the finished logo, so email apps that don't play GIFs (such as Outlook for Windows) show the finished logo.
-
-## Why jsDelivr
-
-The builder links images through jsDelivr by default. It's a free global CDN that serves public GitHub repositories from servers close to each reader. Because the links are pinned to a fixed commit (`6dedbdc68cd990cf1f1197f71816e75232240e39`), they never change, so the CDN and email providers can cache them for a long time. That keeps load delay to a minimum.
-
-**If you change an image:** commit it under a new file name or as a new commit, then update the commit ID in the builder's CDN address (`HOSTS.cdn` in `index.html`). Existing signatures keep loading the old commit's images, so they don't break.
-
-## Using it
+## For staff: set up your signature (2 minutes)
 
 1. Open the builder link above.
-2. Pick the animation, colour and playback, then type your name, job title and (optionally) mobile.
-3. Click **Copy signature for Gmail**.
-4. In Gmail: Settings → See all settings → General → Signature → Create new, paste, set it as the default for new emails and replies, then Save changes.
+2. Type your **full name** and **job title**. Add a **mobile** only if you have a work mobile.
+3. Check the preview, then click **Copy signature for Gmail**.
+4. In Gmail, open **Settings → See all settings → General → Signature**, click **Create new**, name it "Odin" and paste.
+5. Under **Signature defaults**, choose "Odin" for new emails and for replies, then click **Save changes** at the bottom of the page.
+6. Send yourself a test email.
 
-Don't rename or move files under `assets/`: signatures in use link to them by name.
+Everything else (main number, address, website, social links, logo playback) is already set up. It sits in the closed sections of the builder and doesn't need changing.
+
+## Final spec
+
+**Logo animation**
+
+| | |
+|---|---|
+| File | `assets/logo/slither-dark-3plays.gif` |
+| Pixel size | 164 × 204 px, displayed at the same size |
+| File size | 96.6 KB |
+| Length | 6 seconds a play, at 20 frames a second |
+| Plays | 3 times (about 18 seconds), then stops on the finished logo |
+| Sequence | Logo fades out (0–0.3 s), dragons slither into shape with an icy-steel band and light halo (about 0.4–3.4 s), finished logo holds (about 3.4–6 s) |
+| First and last frame | The finished logo, so apps that don't animate (Outlook for Windows) show it |
+| Colours | 19, background exactly Odin Grey #333332 |
+| Other versions | `slither-dark-loop.gif` loops forever; `slither-dark-static.png` (9.4 KB) is a still logo |
+
+**Icons:** `assets/icons/dark/`, 44 × 44 px PNGs shown at 16 px (contact) and 22 px (social), Odin Blue #b0d1e3 on a built-in #333332 background. About 0.3–0.5 KB each.
+
+**Signature:** a table layout with inline styles in Arial. It's about 441 × 244 px with typical details, about 4,800 characters (Gmail's limit is 10,000), and about 99 KB to download in total.
+
+| Element | Colour |
+|---|---|
+| Background | #333332 |
+| Name and contact text | #f3f1e9 |
+| Job title | #bdbcb6 |
+| Divider lines | #565553 |
+| Icons | #b0d1e3 |
+
+## Compatibility (tested)
+
+- **Animates:** Gmail (web, iPhone, Android), Apple Mail (Mac, iPhone, iPad), Outlook for Mac, Outlook mobile, Outlook on the web and the new Outlook for Windows, Yahoo, Samsung Email.
+- **Classic Outlook for Windows:** shows the finished logo and square corners. Everything else is the same.
+- **Phones and tablets:** checked from iPhone SE to iPad Pro. Mail apps shrink the signature to fit narrow screens. The address stays on one line, and icon spacing can't collapse.
+- **Dark mode:** stays dark in system dark mode, Android auto-dark and Outlook dark mode. The Gmail iPhone app's full colour flip turns the card light grey, but it stays readable, with the logo and icons as matching dark tiles.
+- **Accessibility:** text contrast is 11.2:1 and 6.6:1 (WCAG AA is 4.5:1). Screen readers read the name, title, numbers and link names, and treat the layout tables as layout. The layout holds with Windows high contrast and larger minimum font sizes.
+- **Images blocked:** text and links still work; "Odin" shows in place of the logo.
+- **Special characters:** names and titles can include &, apostrophes, quotes, accents, dashes, ©, ™ and < >.
+
+## For admins
+
+**Adding LinkedIn or TikTok:** in the builder, open *Company details and social links* and fill in the LinkedIn page address or TikTok handle. The icon appears automatically, and blank fields stay hidden. thisisodin.com links to `tiktok.com/@odinicebaths`. To turn either on for everyone, set its default value in `index.html` (the `li` and `tiktok` inputs).
+
+**Changing the number, address or links for everyone:** edit the default `value` of the matching input in `index.html`, commit and push to `main` and `gh-pages`. Staff then re-copy their signature.
+
+**Changing an image:** commit the new file (keep the same name), then update the commit ID in `HOSTS.cdn` in `index.html` to that commit and push.
+
+**Why links are pinned to a commit:** jsDelivr serves the repository from servers worldwide. A commit-pinned address never changes, so it can be cached for a long time, which means near-instant loading. Signatures already sent keep working after any change, because they keep pointing at the commit they were made with. Never force-push or rewrite history, as that would break those links.
+
+**Publishing:** GitHub Pages serves the builder from the `gh-pages` branch. Push every change to both branches:
+
+```
+git push origin main
+git push origin main:gh-pages
+```
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `index.html` | The signature builder (one self-contained page) |
+| `assets/logo/` | The Slither logo: `-3plays.gif` (used), `-loop.gif`, `-static.png` |
+| `assets/icons/dark/` | phone, mobile, pin, web, instagram, facebook, linkedin, tiktok |
