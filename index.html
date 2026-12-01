@@ -62,9 +62,9 @@ code{font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px;overf
       <input type="hidden" id="theme" value="dark">
       <h2>Your details</h2>
       <label for="name">Full name</label>
-      <input id="name" value="Nathan Donohue">
+      <input id="name" value="" placeholder="Jane Smith">
       <label for="title">Job title</label>
-      <input id="title" value="Marketing Specialist">
+      <input id="title" value="" placeholder="Sales Consultant">
       <label for="mobile">Mobile <span class="hint">(optional, only if you have a work mobile; shows under the main number)</span></label>
       <input id="mobile" inputmode="tel" placeholder="0400 000 000">
       <p class="note">Most staff only need to change their name and job title. Everything below is already set up.</p>
@@ -154,14 +154,15 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HOSTS={cdn:'https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@6dedbdc68cd990cf1f1197f71816e75232240e39/assets/',pages:'https://nathanmhc.github.io/odinsignature/assets/'};
 const F=['anim','theme','play','name','title','mobile','phone','dial','address','map','web','insta','fb','li','tiktok','host','base'];
-try{const saved=JSON.parse(localStorage.getItem('odinSigFinal')||'{}');delete saved.anim;delete saved.theme;if(saved.phone==='1300 ICE BATH'){delete saved.phone;delete saved.dial}F.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]})}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem('odinSigFinal')||'{}');delete saved.anim;delete saved.theme;if(saved.phone==='1300 ICE BATH'){delete saved.phone;delete saved.dial}if(saved.name==='Nathan Donohue'&&saved.title==='Marketing Specialist'){delete saved.name;delete saved.title}F.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]})}catch(e){}
 if(!$('base').value)$('base').value=HOSTS[$('host').value]||HOSTS.cdn;
 
 const THEMES={
   dark:{bg:'#333332',ink:'#f3f1e9',sub:'#bdbcb6',rule:'#565553',border:''},
   light:{bg:'#ffffff',ink:'#333332',sub:'#6c6c6b',rule:'#dadada',border:''}
 };
-function vals(){const o={};F.forEach(k=>o[k]=$(k).value.trim());return o}
+function vals(){const o={};F.forEach(k=>o[k]=$(k).value.trim());o.name=o.name||$('name').placeholder;o.title=o.title||$('title').placeholder;return o}
+const missing=()=>['name','title'].filter(k=>!$(k).value.trim());
 const logoPath=v=>`logo/${v.anim}-${v.theme}-${v.play}.${v.play==='static'?'png':'gif'}`;
 const iconPath=(v,n)=>`icons/${v.theme}/${n}.png`;
 const measure=document.createElement('canvas').getContext('2d');
@@ -207,6 +208,7 @@ $('base').addEventListener('input',()=>{const b=$('base').value.trim();$('host')
 function hosted(){const v=vals();return build(v,hostedBase(v))}
 function say(t){$('status').textContent=t}
 async function copyRich(){
+  if(missing().length){say('Add your '+missing().map(k=>k==='name'?'name':'job title').join(' and ')+' first.');$(missing()[0]).focus();return}
   const html=hosted();
   try{
     await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([vals().name],{type:'text/plain'})})]);
@@ -220,6 +222,7 @@ async function copyRich(){
   say('Copy it by hand from the box below.');
 }
 async function copyCode(){
+  if(missing().length){say('Add your '+missing().map(k=>k==='name'?'name':'job title').join(' and ')+' first.');$(missing()[0]).focus();return}
   try{await navigator.clipboard.writeText(hosted());say('HTML code copied.')}
   catch(e){const box=$('manualSig');box.textContent=hosted();$('manual').classList.add('on');say('Copy the code by hand from the box below.')}
 }
