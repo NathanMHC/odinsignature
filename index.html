@@ -60,11 +60,7 @@ code{font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px;overf
     <form class="card" id="f" autocomplete="off">
       <h2>Look</h2>
       <input type="hidden" id="anim" value="slither">
-      <label for="theme">Colour</label>
-      <select id="theme">
-        <option value="dark">Dark</option>
-        <option value="light">White</option>
-      </select>
+      <input type="hidden" id="theme" value="dark">
       <label for="play">Playback</label>
       <select id="play">
         <option value="3plays">Plays 3 times, then rests on the logo (recommended)</option>
@@ -83,9 +79,9 @@ code{font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px;overf
       <details>
         <summary>Company details</summary>
         <label for="phone">Main phone (shown)</label>
-        <input id="phone" value="1300 ICE BATH">
+        <input id="phone" value="1300 423 228">
         <label for="dial">Main phone (dialled)</label>
-        <input id="dial" value="13004232284">
+        <input id="dial" value="1300423228">
         <label for="address">Address</label>
         <input id="address" value="117 York St, Sth Melbourne">
         <label for="map">Address map search <span class="hint">(where the address link opens)</span></label>
@@ -155,7 +151,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HOSTS={cdn:'https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@6dedbdc68cd990cf1f1197f71816e75232240e39/assets/',pages:'https://nathanmhc.github.io/odinsignature/assets/'};
 const F=['anim','theme','play','name','title','mobile','phone','dial','address','map','web','insta','fb','li','tiktok','host','base'];
-try{const saved=JSON.parse(localStorage.getItem('odinSigFinal')||'{}');F.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]})}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem('odinSigFinal')||'{}');delete saved.anim;delete saved.theme;if(saved.phone==='1300 ICE BATH'){delete saved.phone;delete saved.dial}F.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]})}catch(e){}
 if(!$('base').value)$('base').value=HOSTS[$('host').value]||HOSTS.cdn;
 
 const THEMES={

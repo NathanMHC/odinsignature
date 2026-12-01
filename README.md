@@ -1,6 +1,6 @@
 # Odin email signatures
 
-The chosen design is **slither**, in dark or white. The builder only offers slither; the frost and branding-iron logos stay in `assets/logo/` for reference.
+The chosen design is **slither**, dark version only, in dark or white. The builder only offers slither; the frost and branding-iron logos stay in `assets/logo/` for reference.
 
 Image hosting for the Odin email signatures, plus the signature builder.
 
