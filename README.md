@@ -3,7 +3,7 @@
 The official Odin email signature: the dark **Slither** design, where two dragons slither into the Odin logo. This repository hosts the signature builder and every image the signature uses.
 
 - **Signature builder:** https://nathanmhc.github.io/odinsignature/
-- **Images (what signatures link to):** https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@444e04138f6f1d53fcbde48d26b27f2d1bad5226/assets/
+- **Images (what signatures link to):** https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@44658eb94ebdd3851b8512ccfd8daba58e302bab/assets/
 
 ## For staff: set up your signature (2 minutes)
 
@@ -23,18 +23,18 @@ Everything else (main number, address, website, social links, logo playback) is 
 | | |
 |---|---|
 | File | `assets/logo/slither-dark-3plays.gif` |
-| Pixel size | 164 × 204 px, displayed at the same size |
-| File size | 96.6 KB |
-| Length | 6 seconds a play, at 20 frames a second |
+| Pixel size | 328 × 408 px (double resolution), displayed at 164 × 204 px so it stays sharp on phones, tablets and retina screens |
+| File size | 93 KB |
+| Length | 6 seconds a play, at 8.3 frames a second |
 | Plays | 3 times (about 18 seconds), then stops on the finished logo |
-| Sequence | Logo fades out (0–0.3 s), dragons slither into shape with an icy-steel band and light halo (about 0.4–3.4 s), finished logo holds (about 3.4–6 s) |
+| Sequence | Logo fades out (0–0.3 s), dragons slither into shape behind a crisp icy-steel band (about 0.4–3.4 s), finished logo holds (about 3.4–6 s) |
 | First and last frame | The finished logo, so apps that don't animate (Outlook for Windows) show it |
-| Colours | 19, background exactly Odin Grey #333332 |
-| Other versions | `slither-dark-loop.gif` loops forever; `slither-dark-static.png` (9.4 KB) is a still logo |
+| Colours | 16, including three icy-steel tones; background exactly Odin Grey #333332 |
+| Other versions | `slither-dark-loop.gif` loops forever; `slither-dark-static.png` (18 KB, 328 × 408) is a still logo |
 
 **Icons:** `assets/icons/dark/`, 44 × 44 px PNGs shown at 16 px (contact) and 22 px (social), Odin Blue #b0d1e3 on a built-in #333332 background. About 0.3–0.5 KB each.
 
-**Signature:** a table layout with inline styles in Arial. It's about 441 × 244 px with typical details, about 4,800 characters (Gmail's limit is 10,000), and about 99 KB to download in total.
+**Signature:** a table layout with inline styles in Arial. It's about 441 × 244 px with typical details, about 4,800 characters (Gmail's limit is 10,000), and about 96 KB to download in total.
 
 | Element | Colour |
 |---|---|
