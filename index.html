@@ -152,7 +152,7 @@ code{font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px;overf
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const HOSTS={cdn:'https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@57076ea00309d8c06d3b9da8eb4282284056c702/assets/',pages:'https://nathanmhc.github.io/odinsignature/assets/'};
+const HOSTS={cdn:'https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@b0fc2207f161f7140ece565108b3c952a09b86b9/assets/',pages:'https://nathanmhc.github.io/odinsignature/assets/'};
 const F=['anim','theme','play','name','title','mobile','phone','dial','address','map','web','insta','fb','li','tiktok','host','base'];
 try{const saved=JSON.parse(localStorage.getItem('odinSigFinal')||'{}');delete saved.anim;delete saved.theme;if(saved.phone==='1300 ICE BATH'){delete saved.phone;delete saved.dial}if(saved.name==='Nathan Donohue'&&saved.title==='Marketing Specialist'){delete saved.name;delete saved.title}F.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]})}catch(e){}
 if(!$('base').value)$('base').value=HOSTS[$('host').value]||HOSTS.cdn;
@@ -171,7 +171,7 @@ const A='font-family:Arial,Helvetica,sans-serif;';
 function build(v,base){
   const t=THEMES[v.theme]||THEMES.dark, src=p=>base+p;
   const site='https://'+v.web.replace(/^https?:\/\//,'').replace(/\/$/,'');
-  const line=(icon,text,href)=>`<tr><td width="25" valign="middle" style="padding:8px 0 0 0;width:25px;font-size:0;line-height:0;"><img src="${esc(src(iconPath(v,icon)))}" width="16" height="16" alt="" style="display:block;border:0;width:16px;height:16px;"></td><td valign="middle" style="padding:8px 0 0 0;${A}font-size:13px;line-height:16px;color:${t.ink};white-space:nowrap;"><a href="${esc(href)}" style="color:${t.ink};text-decoration:none;white-space:nowrap;">${esc(text).replace(/ /g,'&nbsp;')}</a></td></tr>`;
+  const line=(icon,text,href)=>`<tr><td width="16" valign="middle" style="padding:8px 9px 0 0;width:16px;font-size:0;line-height:0;"><img src="${esc(src(iconPath(v,icon)))}" width="16" height="16" alt="" style="display:block;border:0;width:16px;height:16px;"></td><td valign="middle" style="padding:8px 0 0 0;${A}font-size:13px;line-height:16px;color:${t.ink};white-space:nowrap;"><a href="${esc(href)}" style="color:${t.ink};text-decoration:none;white-space:nowrap;">${esc(text).replace(/ /g,'&nbsp;')}</a></td></tr>`;
   const intl=n=>{const d=n.replace(/[^\d+]/g,'');return /^0[2-478]\d{8}$/.test(d)?'+61'+d.slice(1):d};
   let rows='';
   if(v.phone)rows+=line('phone',v.phone,'tel:'+v.dial.replace(/[^\d+]/g,''));
@@ -185,15 +185,15 @@ function build(v,base){
   if(v.li)s.push(['linkedin',/^https?:\/\//.test(v.li)?v.li:'https://'+v.li,'LinkedIn']);
   const gap=14;
   const icons=s.map((x,i)=>`<td width="22" style="padding:0 0 0 ${i?gap:0}px;width:22px;"><a href="${esc(x[1])}" style="text-decoration:none;"><img src="${esc(src(iconPath(v,x[0])))}" width="22" height="22" alt="${esc(x[2])}" style="display:block;border:0;width:22px;height:22px;"></a></td>`).join('');
-  return `<table cellpadding="0" cellspacing="0" border="0" bgcolor="${t.bg}" style="border-collapse:separate;background-color:${t.bg};border-radius:12px;${t.border}${A}"><tr>`+
+  return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" bgcolor="${t.bg}" style="border-collapse:separate;background-color:${t.bg};border-radius:12px;${t.border}${A}"><tr>`+
   `<td valign="middle" style="padding:20px 18px 20px 22px;"><a href="${esc(site)}"><img src="${esc(src(logoPath(v)))}" width="164" height="204" alt="Odin" style="display:block;border:0;width:164px;height:204px;background-color:${t.bg};color:${t.ink};${A}font-size:18px;"></a></td>`+
   `<td width="1" style="border-left:1px solid ${t.rule};font-size:0;line-height:0;">&nbsp;</td>`+
-  `<td valign="middle" style="padding:20px 28px 20px 24px;"><table cellpadding="0" cellspacing="0" border="0">`+
+  `<td valign="middle" style="padding:20px 28px 20px 24px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0">`+
   `<tr><td style="${A}font-size:24px;line-height:30px;font-weight:bold;color:${t.ink};white-space:nowrap;">${esc(v.name)}</td></tr>`+
   `<tr><td style="${A}font-size:13px;line-height:18px;color:${t.sub};padding-top:2px;">${esc(v.title)}</td></tr>`+
-  `<tr><td style="padding-top:10px;"><table cellpadding="0" cellspacing="0" border="0">`+
-  `<tr><td><table cellpadding="0" cellspacing="0" border="0">${rows}</table></td></tr>`+
-  (icons?`<tr><td style="padding-top:16px;"><table cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;border-top:1px solid ${t.rule};"><tr><td style="height:14px;font-size:0;line-height:0;">&nbsp;</td></tr><tr><td align="left"><table cellpadding="0" cellspacing="0" border="0" align="left"><tr>${icons}</tr></table></td></tr></table></td></tr>`:'')+
+  `<tr><td style="padding-top:10px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0">`+
+  `<tr><td><table role="presentation" cellpadding="0" cellspacing="0" border="0">${rows}</table></td></tr>`+
+  (icons?`<tr><td style="padding-top:16px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;border-top:1px solid ${t.rule};"><tr><td style="height:14px;font-size:0;line-height:0;">&nbsp;</td></tr><tr><td align="left"><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="left"><tr>${icons}</tr></table></td></tr></table></td></tr>`:'')+
   `</table></td></tr></table></td></tr></table>`;
 }
 const hostedBase=v=>{const b=v.base||HOSTS.cdn;return b.endsWith('/')?b:b+'/'};
