@@ -152,7 +152,7 @@ code{font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px;overf
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const HOSTS={cdn:'https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@6dedbdc68cd990cf1f1197f71816e75232240e39/assets/',pages:'https://nathanmhc.github.io/odinsignature/assets/'};
+const HOSTS={cdn:'https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@57076ea00309d8c06d3b9da8eb4282284056c702/assets/',pages:'https://nathanmhc.github.io/odinsignature/assets/'};
 const F=['anim','theme','play','name','title','mobile','phone','dial','address','map','web','insta','fb','li','tiktok','host','base'];
 try{const saved=JSON.parse(localStorage.getItem('odinSigFinal')||'{}');delete saved.anim;delete saved.theme;if(saved.phone==='1300 ICE BATH'){delete saved.phone;delete saved.dial}if(saved.name==='Nathan Donohue'&&saved.title==='Marketing Specialist'){delete saved.name;delete saved.title}F.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]})}catch(e){}
 if(!$('base').value)$('base').value=HOSTS[$('host').value]||HOSTS.cdn;
