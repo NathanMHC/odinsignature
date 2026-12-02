@@ -3,7 +3,7 @@
 The official Odin email signature: the dark **Slither** design, where two dragons slither into the Odin logo. This repository hosts the signature builder and every image the signature uses.
 
 - **Signature builder:** https://nathanmhc.github.io/odinsignature/
-- **Images (what signatures link to):** https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@b6f75d72a9706325d963a1d5875d0fd99cffe913/assets/
+- **Images (what signatures link to):** https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@584e71dc434c605881dc805958c7e738df97ec4a/assets/
 
 ## For staff: set up your signature (2 minutes)
 
@@ -33,7 +33,7 @@ Everything else (main number, address, website, social links, logo playback) is 
 | Compression | Custom lossy GIF encoder: mid-animation pixels may use a near-identical shade; first and final frames are exact |
 | Other versions | `slither-dark-loop.gif` loops forever; `slither-dark-static.png` (23 KB, 328 × 408, pixel-exact) is a still logo |
 
-**Icons:** `assets/icons/dark/`, 44 × 44 px GIFs (PNG copies kept for older signatures; GIF because the Gmail Android app turns the background of small PNG icons white in dark theme) shown at 16 px (contact) and 22 px (social), Odin Blue #b0d1e3 on a built-in #333332 background. About 0.3–0.5 KB each.
+**Icons:** `assets/icons/dark/`, 44 × 44 px transparent PNGs in Odin Blue #b0d1e3, shown at 16 px (contact) and 22 px (social). Each icon also carries a dark Odin Grey background drawn as a CSS gradient. That keeps the icons on dark tiles if the Gmail iPhone app flips the card light in dark mode, and the transparent file stops the Gmail Android app turning small solid icons into white boxes. About 0.4–1 KB each.
 
 **Signature:** a table layout with inline styles in Arial. It's about 441 × 244 px with typical details, about 4,800 characters (Gmail's limit is 10,000), and about 103 KB to download in total.
 
