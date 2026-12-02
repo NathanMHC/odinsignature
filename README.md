@@ -40,7 +40,7 @@ Everything else (main number, address, website, social links, logo playback) is 
 | Element | Colour |
 |---|---|
 | Background | #333332 |
-| Name and contact text | #f3f1e9 |
+| Name and contact text | #f4f3ea (same as the logo) |
 | Job title | #bdbcb6 |
 | Divider lines | #565553 |
 | Icons | #b0d1e3 |
