@@ -3,7 +3,7 @@
 The official Odin email signature: the dark **Slither** design, where two dragons slither into the Odin logo. This repository hosts the signature builder and every image the signature uses.
 
 - **Signature builder:** https://nathanmhc.github.io/odinsignature/
-- **Images (what signatures link to):** https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@0324ee0ec5b826af712f1b1706dd92a380f5ed3e/assets/
+- **Images (what signatures link to):** https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@52f83cd5fe6fc4d806582e016949d43d8992d96e/assets/
 
 ## For staff: set up your signature (2 minutes)
 
@@ -24,14 +24,14 @@ Everything else (main number, address, website, social links, logo playback) is 
 |---|---|
 | File | `assets/logo/slither-dark-3plays.gif` |
 | Pixel size | 328 × 408 px (double resolution), displayed at 164 × 204 px so it stays sharp on phones, tablets and retina screens |
-| File size | 99,990 bytes (just under 100 KB) |
+| File size | 99,715 bytes (just under 100 KB) |
 | Length | 6 seconds a play, at 16.7 frames a second |
 | Plays | 3 times (about 18 seconds), then stops on the finished logo |
 | Sequence | Emblem clears, dragons slither into shape behind a crisp icy-steel band with a glow at their heads (about 0.3–3.4 s), finished logo holds (about 3.4–6 s) |
 | First and last frame | The finished logo, so apps that don't animate (Outlook for Windows) show it |
-| Colours | 22, hand-built: Odin Grey #333332, cream #f3f1e9, 14 evenly spaced edge shades for crisp anti-aliasing, 3 icy-steel tones, 3 glow tones |
+| Colours | 20, hand-built: Odin Grey #333332, logo cream #f4f3ea (matches the master logo), 12 evenly spaced edge shades for crisp anti-aliasing, 3 icy-steel tones, 3 glow tones |
 | Compression | Custom lossy GIF encoder: mid-animation pixels may use a near-identical shade; first and final frames are exact |
-| Other versions | `slither-dark-loop.gif` loops forever; `slither-dark-static.png` (25 KB, 328 × 408, pixel-exact) is a still logo |
+| Other versions | `slither-dark-loop.gif` loops forever; `slither-dark-static.png` (23 KB, 328 × 408, pixel-exact) is a still logo |
 
 **Icons:** `assets/icons/dark/`, 44 × 44 px PNGs shown at 16 px (contact) and 22 px (social), Odin Blue #b0d1e3 on a built-in #333332 background. About 0.3–0.5 KB each.
 
@@ -44,6 +44,7 @@ Everything else (main number, address, website, social links, logo playback) is 
 | Job title | #bdbcb6 |
 | Divider lines | #565553 |
 | Icons | #b0d1e3 |
+| Logo | #f4f3ea |
 
 ## Compatibility (tested)
 
