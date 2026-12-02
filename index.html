@@ -153,7 +153,7 @@ code{font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px;overf
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const HOSTS={cdn:'https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@52f83cd5fe6fc4d806582e016949d43d8992d96e/assets/',github:'https://raw.githubusercontent.com/NathanMHC/odinsignature/52f83cd5fe6fc4d806582e016949d43d8992d96e/assets/'};
+const HOSTS={cdn:'https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@b6f75d72a9706325d963a1d5875d0fd99cffe913/assets/',github:'https://raw.githubusercontent.com/NathanMHC/odinsignature/b6f75d72a9706325d963a1d5875d0fd99cffe913/assets/'};
 const F=['anim','theme','play','name','title','mobile','phone','dial','address','map','web','insta','fb','li','tiktok','host','base'];
 try{const saved=JSON.parse(localStorage.getItem('odinSigFinal')||'{}');delete saved.anim;delete saved.theme;if(saved.phone==='1300 ICE BATH'){delete saved.phone;delete saved.dial}if(['Jane Smith'].includes(saved.name))delete saved.name;if(['Job Title','Sales Consultant'].includes(saved.title))delete saved.title;if(saved.host!=='custom'){delete saved.host;delete saved.base}F.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]})}catch(e){}
 if(!$('base').value)$('base').value=HOSTS[$('host').value]||HOSTS.cdn;
@@ -164,7 +164,7 @@ const THEMES={
 function vals(){const o={};F.forEach(k=>o[k]=$(k).value.trim());o.name=o.name||$('name').placeholder;o.title=o.title||$('title').placeholder;return o}
 const missing=()=>['name','title'].filter(k=>!$(k).value.trim());
 const logoPath=v=>`logo/${v.anim}-${v.theme}-${v.play}.${v.play==='static'?'png':'gif'}`;
-const iconPath=(v,n)=>`icons/${v.theme}/${n}.png`;
+const iconPath=(v,n)=>`icons/${v.theme}/${n}.gif`;
 const measure=document.createElement('canvas').getContext('2d');
 const textW=t=>{measure.font='13px Arial, Helvetica, sans-serif';return Math.ceil(measure.measureText(t).width)};
 const A='font-family:Arial,Helvetica,sans-serif;';

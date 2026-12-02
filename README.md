@@ -3,7 +3,7 @@
 The official Odin email signature: the dark **Slither** design, where two dragons slither into the Odin logo. This repository hosts the signature builder and every image the signature uses.
 
 - **Signature builder:** https://nathanmhc.github.io/odinsignature/
-- **Images (what signatures link to):** https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@52f83cd5fe6fc4d806582e016949d43d8992d96e/assets/
+- **Images (what signatures link to):** https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@b6f75d72a9706325d963a1d5875d0fd99cffe913/assets/
 
 ## For staff: set up your signature (2 minutes)
 
@@ -33,7 +33,7 @@ Everything else (main number, address, website, social links, logo playback) is 
 | Compression | Custom lossy GIF encoder: mid-animation pixels may use a near-identical shade; first and final frames are exact |
 | Other versions | `slither-dark-loop.gif` loops forever; `slither-dark-static.png` (23 KB, 328 × 408, pixel-exact) is a still logo |
 
-**Icons:** `assets/icons/dark/`, 44 × 44 px PNGs shown at 16 px (contact) and 22 px (social), Odin Blue #b0d1e3 on a built-in #333332 background. About 0.3–0.5 KB each.
+**Icons:** `assets/icons/dark/`, 44 × 44 px GIFs (PNG copies kept for older signatures; GIF because the Gmail Android app turns the background of small PNG icons white in dark theme) shown at 16 px (contact) and 22 px (social), Odin Blue #b0d1e3 on a built-in #333332 background. About 0.3–0.5 KB each.
 
 **Signature:** a table layout with inline styles in Arial. It's about 441 × 244 px with typical details, about 4,800 characters (Gmail's limit is 10,000), and about 103 KB to download in total.
 
