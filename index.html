@@ -106,7 +106,7 @@ code{font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px;overf
         <label for="host">Where the images load from</label>
         <select id="host">
           <option value="cdn">jsDelivr CDN (fastest, recommended)</option>
-          <option value="pages">GitHub Pages</option>
+          <option value="github">GitHub direct (backup)</option>
           <option value="custom">Custom folder</option>
         </select>
         <label for="base">Image folder web address</label>
@@ -152,9 +152,9 @@ code{font-size:14px;background:var(--bg);padding:1px 6px;border-radius:6px;overf
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const HOSTS={cdn:'https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@52f83cd5fe6fc4d806582e016949d43d8992d96e/assets/',pages:'https://nathanmhc.github.io/odinsignature/assets/'};
+const HOSTS={cdn:'https://cdn.jsdelivr.net/gh/NathanMHC/odinsignature@52f83cd5fe6fc4d806582e016949d43d8992d96e/assets/',github:'https://raw.githubusercontent.com/NathanMHC/odinsignature/52f83cd5fe6fc4d806582e016949d43d8992d96e/assets/'};
 const F=['anim','theme','play','name','title','mobile','phone','dial','address','map','web','insta','fb','li','tiktok','host','base'];
-try{const saved=JSON.parse(localStorage.getItem('odinSigFinal')||'{}');delete saved.anim;delete saved.theme;if(saved.phone==='1300 ICE BATH'){delete saved.phone;delete saved.dial}if(saved.name==='Nathan Donohue'&&saved.title==='Marketing Specialist'){delete saved.name;delete saved.title}if(['Jane Smith'].includes(saved.name))delete saved.name;if(['Job Title','Sales Consultant'].includes(saved.title))delete saved.title;F.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]})}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem('odinSigFinal')||'{}');delete saved.anim;delete saved.theme;if(saved.phone==='1300 ICE BATH'){delete saved.phone;delete saved.dial}if(saved.name==='Nathan Donohue'&&saved.title==='Marketing Specialist'){delete saved.name;delete saved.title}if(['Jane Smith'].includes(saved.name))delete saved.name;if(['Job Title','Sales Consultant'].includes(saved.title))delete saved.title;if(saved.host!=='custom'){delete saved.host;delete saved.base}F.forEach(k=>{if(saved[k]!=null)$(k).value=saved[k]})}catch(e){}
 if(!$('base').value)$('base').value=HOSTS[$('host').value]||HOSTS.cdn;
 
 const THEMES={
@@ -198,13 +198,16 @@ function build(v,base){
 const hostedBase=v=>{const b=v.base||HOSTS.cdn;return b.endsWith('/')?b:b+'/'};
 function render(){
   const v=vals();
-  try{const raw={};F.forEach(k=>raw[k]=$(k).value);localStorage.setItem('odinSigFinal',JSON.stringify(raw))}catch(e){}
-  $('preview').innerHTML=build(v,'assets/');
+  try{const raw={};F.forEach(k=>raw[k]=$(k).value);if(raw.host!=='custom'){delete raw.host;delete raw.base}localStorage.setItem('odinSigFinal',JSON.stringify(raw))}catch(e){}
+  const hb=hostedBase(v);
+  $('preview').innerHTML=build(v,hb);
+  $('preview').querySelectorAll('img').forEach(i=>i.addEventListener('error',()=>{if(i.src.startsWith(hb))i.src='assets/'+i.src.slice(hb.length)},{once:true}));
   const n=build(v,hostedBase(v)).length;
-  $('count').innerHTML=`Signature size: <b>${n.toLocaleString()}</b> of Gmail's 10,000 characters`+(n>10000?' <span class="warn">(too long)</span>':'');
+  const ver=(hb.match(/[@/]([0-9a-f]{7})[0-9a-f]{33}\//)||[])[1];
+  $('count').innerHTML=`Signature size: <b>${n.toLocaleString()}</b> of Gmail's 10,000 characters`+(n>10000?' <span class="warn">(too long)</span>':'')+(ver?` · Logo version <b>${ver}</b>`:'');
 }
 $('host').addEventListener('change',()=>{if(HOSTS[$('host').value])$('base').value=HOSTS[$('host').value];render()});
-$('base').addEventListener('input',()=>{const b=$('base').value.trim();$('host').value=b===HOSTS.cdn?'cdn':b===HOSTS.pages?'pages':'custom'});
+$('base').addEventListener('input',()=>{const b=$('base').value.trim();$('host').value=b===HOSTS.cdn?'cdn':b===HOSTS.github?'github':'custom'});
 function hosted(){const v=vals();return build(v,hostedBase(v))}
 function say(t){$('status').textContent=t}
 async function copyRich(){

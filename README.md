@@ -62,7 +62,9 @@ Everything else (main number, address, website, social links, logo playback) is 
 
 **Changing the number, address or links for everyone:** edit the default `value` of the matching input in `index.html`, commit and push to `main` and `gh-pages`. Staff then re-copy their signature.
 
-**Changing an image:** commit the new file (keep the same name), then update the commit ID in `HOSTS.cdn` in `index.html` to that commit and push.
+**Changing an image:** commit the new file (keep the same name), then replace the commit ID in `HOSTS` in `index.html` (it appears in both the `cdn` and `github` addresses) with that commit, and push. The builder never remembers image addresses between visits (only a custom one), so everyone picks up the new version straight away. The preview uses the same addresses as the copied signature, and the line under it shows the logo version, so what staff see is what they get.
+
+**Image hosting options:** jsDelivr (default, fastest) or GitHub direct (backup). Both are pinned to the same commit, so neither can ever serve an outdated logo.
 
 **Why links are pinned to a commit:** jsDelivr serves the repository from servers worldwide. A commit-pinned address never changes, so it can be cached for a long time, which means near-instant loading. Signatures already sent keep working after any change, because they keep pointing at the commit they were made with. Never force-push or rewrite history, as that would break those links.
 
