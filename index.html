@@ -171,12 +171,12 @@ const A='font-family:Arial,Helvetica,sans-serif;';
 function build(v,base){
   const t=THEMES[v.theme]||THEMES.dark, src=p=>base+p;
   const site='https://'+v.web.replace(/^https?:\/\//,'').replace(/\/$/,'');
-  const line=(icon,text,href)=>`<tr><td width="16" valign="middle" style="padding:8px 9px 0 0;width:16px;font-size:0;line-height:0;"><img src="${esc(src(iconPath(v,icon)))}" width="16" height="16" alt="" style="display:block;border:0;width:16px;height:16px;background-color:${t.bg};background-image:linear-gradient(${t.bg},${t.bg});"></td><td valign="middle" style="padding:8px 0 0 0;${A}font-size:13px;line-height:16px;color:${t.ink};white-space:nowrap;"><a href="${esc(href)}" style="color:${t.ink};text-decoration:none;white-space:nowrap;">${esc(text).replace(/ /g,'&nbsp;')}</a></td></tr>`;
+  const line=(icon,text,href)=>`<tr><td width="16" valign="middle" style="padding:8px 9px 0 0;width:16px;font-size:0;line-height:0;"><img src="${esc(src(iconPath(v,icon)))}" width="16" height="16" alt="" style="display:block;border:0;width:16px;height:16px;background-color:${t.bg};background-image:linear-gradient(${t.bg},${t.bg});"></td><td valign="middle" style="padding:8px 0 0 0;${A}font-size:13px;line-height:16px;color:${t.ink};white-space:nowrap;">${href?`<a href="${esc(href)}" style="color:${t.ink};text-decoration:none;white-space:nowrap;">${esc(text).replace(/ /g,'&nbsp;')}</a>`:`<span style="color:${t.ink};text-decoration:none;white-space:nowrap;">${esc(text).replace(/ /g,'&nbsp;')}</span>`}</td></tr>`;
   const intl=n=>{const d=n.replace(/[^\d+]/g,'');return /^0[2-478]\d{8}$/.test(d)?'+61'+d.slice(1):d};
   let rows='';
   if(v.phone)rows+=line('phone',v.phone,'tel:'+v.dial.replace(/[^\d+]/g,''));
   if(v.mobile)rows+=line('mobile',v.mobile,'tel:'+intl(v.mobile));
-  if(v.address)rows+=line('pin',v.address,'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v.map||v.address));
+  if(v.address)rows+=line('pin',v.address,'');  // address shown without a link for now
   const s=[];
   if(v.web)s.push(['web',site,'Website']);
   if(v.tiktok)s.push(['tiktok','https://www.tiktok.com/@'+v.tiktok.replace(/^@/,''),'TikTok']);
